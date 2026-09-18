@@ -1,0 +1,8 @@
+[tool.isort]
+profile = "black"
+line_length = 79
+force_single_line = true
+lines_after_imports = 2
+known_first_party = ["yacut", "settings"]
+skip = ["venv", "env", "migrations", ".git", "__pycache__", "tests"]
+skip_glob = ["yacut/__init__.py"]
