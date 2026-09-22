@@ -1,10 +1,8 @@
 from http import HTTPStatus
 
-from flask import jsonify
-from flask import render_template
+from flask import jsonify, render_template
 
-from yacut import app
-from yacut import db
+from yacut import app, db
 
 
 class InvalidAPIUsage(Exception):
@@ -38,4 +36,6 @@ def handle_404(error):
 def handle_500(error):
     """Вернуть HTML-страницу 500."""
     db.session.rollback()
-    return render_template('errors/500.html'), HTTPStatus.INTERNAL_SERVER_ERROR
+    return render_template(
+        'errors/500.html'
+    ), HTTPStatus.INTERNAL_SERVER_ERROR

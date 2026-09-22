@@ -1,21 +1,18 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import MultipleFileField
-from wtforms import StringField
-from wtforms import SubmitField
-from wtforms import URLField
-from wtforms.validators import DataRequired
-from wtforms.validators import Length
-from wtforms.validators import Optional
-from wtforms.validators import Regexp
+from wtforms import StringField, SubmitField, URLField
+from wtforms.validators import DataRequired, Length, Optional, Regexp
 
-from yacut.constants import CUSTOM_ID_PATTERN
-from yacut.constants import FILES_FIELD_LABEL
-from yacut.constants import FILES_SUBMIT_LABEL
-from yacut.constants import INVALID_CUSTOM_ID_MSG
-from yacut.constants import SHORT_ID_MAX_LENGTH
-from yacut.constants import URL_MAP_CUSTOM_ID_LABEL
-from yacut.constants import URL_MAP_ORIGINAL_LABEL
-from yacut.constants import URL_MAP_SUBMIT_LABEL
+from yacut.constants import (
+    CUSTOM_ID_PATTERN,
+    FILES_FIELD_LABEL,
+    FILES_SUBMIT_LABEL,
+    INVALID_CUSTOM_ID_MSG,
+    SHORT_ID_MAX_LENGTH,
+    URL_MAP_CUSTOM_ID_LABEL,
+    URL_MAP_ORIGINAL_LABEL,
+    URL_MAP_SUBMIT_LABEL,
+)
 
 
 class URLMapForm(FlaskForm):

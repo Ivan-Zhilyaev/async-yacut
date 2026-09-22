@@ -1,5 +1,3 @@
-# yacut/constants.py
-
 API_HOST = 'https://cloud-api.yandex.net/'
 API_VERSION = 'v1'
 
@@ -9,6 +7,7 @@ DOWNLOAD_LINK_URL = f'{API_HOST}{API_VERSION}/disk/resources/download'
 
 SHORT_ID_LENGTH = 6
 SHORT_ID_MAX_LENGTH = 16
+SHORT_ID_MAX_ATTEMPTS = 10
 SHORT_ID_CHARS = (
     'abcdefghijklmnopqrstuvwxyz'
     'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -31,6 +30,9 @@ INVALID_CUSTOM_ID_MSG = 'Указано недопустимое имя для �
 EMPTY_BODY_MSG = 'Отсутствует тело запроса'
 URL_REQUIRED_MSG = '"url" является обязательным полем!'
 SHORT_ID_NOT_FOUND_MSG = 'Указанный id не найден'
+SHORT_ID_GENERATION_ERROR_MSG = (
+    'Не удалось сгенерировать уникальный короткий идентификатор.'
+)
 
 FILES_UPLOAD_SUCCESS_MSG = 'Файлы успешно загружены!'
 FILES_UPLOAD_ERROR_MSG = (

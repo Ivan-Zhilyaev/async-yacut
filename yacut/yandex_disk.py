@@ -4,8 +4,7 @@ import urllib.parse
 import aiohttp
 
 from yacut import app
-from yacut.constants import DOWNLOAD_LINK_URL
-from yacut.constants import REQUEST_UPLOAD_URL
+from yacut.constants import DOWNLOAD_LINK_URL, REQUEST_UPLOAD_URL
 
 
 def get_auth_headers() -> dict:
