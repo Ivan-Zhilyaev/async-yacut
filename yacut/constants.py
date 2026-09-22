@@ -1,3 +1,5 @@
+# yacut/constants.py
+
 API_HOST = 'https://cloud-api.yandex.net/'
 API_VERSION = 'v1'
 
@@ -29,5 +31,13 @@ INVALID_CUSTOM_ID_MSG = 'Указано недопустимое имя для �
 EMPTY_BODY_MSG = 'Отсутствует тело запроса'
 URL_REQUIRED_MSG = '"url" является обязательным полем!'
 SHORT_ID_NOT_FOUND_MSG = 'Указанный id не найден'
+
+FILES_UPLOAD_SUCCESS_MSG = 'Файлы успешно загружены!'
+FILES_UPLOAD_ERROR_MSG = (
+    'Не удалось загрузить файлы. Попробуйте ещё раз.'
+)
+
+FLASH_CATEGORY_ERROR = 'error'
+FLASH_CATEGORY_SUCCESS = 'success'
 
 CUSTOM_ID_PATTERN = r'^[A-Za-z0-9]{1,%d}$' % SHORT_ID_MAX_LENGTH
