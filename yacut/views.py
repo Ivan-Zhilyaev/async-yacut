@@ -7,7 +7,7 @@ from yacut.constants import (
     FLASH_CATEGORY_ERROR,
     FLASH_CATEGORY_SUCCESS,
 )
-from yacut.error_handlers import InvalidAPIUsage
+from yacut.exceptions import ShortLinkError
 from yacut.forms import FileUploadForm, URLMapForm
 from yacut.models import URLMap
 from yacut.yandex_disk import upload_files_to_disk
@@ -25,7 +25,7 @@ def index_view():
                 original=form.original_link.data,
                 custom_id=form.custom_id.data,
             )
-        except InvalidAPIUsage as error:
+        except ShortLinkError as error:
             flash(error.message, FLASH_CATEGORY_ERROR)
             return render_template('index.html', form=form)
         short_link = url_map.get_short_url()
@@ -52,7 +52,11 @@ async def files_view():
             return render_template('files.html', form=form)
 
         for file, download_link in zip(files, download_links):
-            url_map = URLMap.create(original=download_link)
+            try:
+                url_map = URLMap.create(original=download_link)
+            except ShortLinkError as error:
+                flash(error.message, FLASH_CATEGORY_ERROR)
+                continue
             results.append((file.filename, url_map.get_short_url()))
 
         flash(FILES_UPLOAD_SUCCESS_MSG, FLASH_CATEGORY_SUCCESS)

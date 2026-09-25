@@ -16,7 +16,7 @@ from yacut.constants import (
     SHORT_ID_MAX_ATTEMPTS,
     URL_MAP_SHORT_MAX_LENGTH,
 )
-from yacut.error_handlers import InvalidAPIUsage
+from yacut.exceptions import ShortLinkError
 
 
 class URLMap(db.Model):
@@ -68,18 +68,18 @@ class URLMap(db.Model):
             )
             if URLMap.get_by_short_id(short_id) is None:
                 return short_id
-        raise InvalidAPIUsage(SHORT_ID_GENERATION_ERROR_MSG)
+        raise ShortLinkError(SHORT_ID_GENERATION_ERROR_MSG)
 
     @staticmethod
     def create(original, custom_id=None):
         """Создать и сохранить новую короткую ссылку."""
         if custom_id:
             if not re.fullmatch(CUSTOM_ID_PATTERN, custom_id):
-                raise InvalidAPIUsage(INVALID_CUSTOM_ID_MSG)
+                raise ShortLinkError(INVALID_CUSTOM_ID_MSG)
             if custom_id in RESERVED_SHORT_IDS:
-                raise InvalidAPIUsage(DUPLICATED_CUSTOM_ID_MSG)
+                raise ShortLinkError(DUPLICATED_CUSTOM_ID_MSG)
             if URLMap.get_by_short_id(custom_id) is not None:
-                raise InvalidAPIUsage(DUPLICATED_CUSTOM_ID_MSG)
+                raise ShortLinkError(DUPLICATED_CUSTOM_ID_MSG)
             short = custom_id
         else:
             short = URLMap.get_unique_short_id()

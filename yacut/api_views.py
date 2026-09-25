@@ -9,6 +9,7 @@ from yacut.constants import (
     URL_REQUIRED_MSG,
 )
 from yacut.error_handlers import InvalidAPIUsage
+from yacut.exceptions import ShortLinkError
 from yacut.models import URLMap
 
 
@@ -23,10 +24,13 @@ def create_short_link():
     if 'url' not in data:
         raise InvalidAPIUsage(URL_REQUIRED_MSG)
 
-    url_map = URLMap.create(
-        original=data['url'],
-        custom_id=data.get('custom_id'),
-    )
+    try:
+        url_map = URLMap.create(
+            original=data['url'],
+            custom_id=data.get('custom_id'),
+        )
+    except ShortLinkError as error:
+        raise InvalidAPIUsage(error.message)
 
     return jsonify(url_map.to_dict()), HTTPStatus.CREATED
 
